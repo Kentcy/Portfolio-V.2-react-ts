@@ -55,6 +55,7 @@ const skillCategoryData = {
 
 document.addEventListener('DOMContentLoaded', () => {
   initThemeToggle();
+  initBackToTop();
   initActiveNav();
   initScrollSpy();
   initScrollReveal();
@@ -68,6 +69,36 @@ document.addEventListener('DOMContentLoaded', () => {
   initBackgroundMusicPlayer();
   initEducationGallery();
 });
+
+function initBackToTop() {
+  const buttons = document.querySelectorAll('[data-back-to-top]');
+  if (!buttons.length) return;
+
+  const updateVisibility = () => {
+    const shouldShow = window.scrollY > 150;
+
+    buttons.forEach((button) => {
+      button.classList.toggle('opacity-0', !shouldShow);
+      button.classList.toggle('translate-y-4', !shouldShow);
+      button.classList.toggle('pointer-events-none', !shouldShow);
+      button.classList.toggle('invisible', !shouldShow);
+      button.classList.toggle('opacity-100', shouldShow);
+      button.classList.toggle('translate-y-0', shouldShow);
+      button.classList.toggle('pointer-events-auto', shouldShow);
+      button.classList.toggle('visible', shouldShow);
+    });
+  };
+
+  buttons.forEach((button) => {
+    button.addEventListener('click', (event) => {
+      event.preventDefault();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+
+  window.addEventListener('scroll', updateVisibility, { passive: true });
+  updateVisibility();
+}
 
 /**
  * Membuka dan menutup detail kartu secara independen.
@@ -290,16 +321,23 @@ function initProjectImagePreview() {
   }
 
   let lastTrigger = null;
+  let closeTimer = null;
+  const closeDelay = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 250;
 
   const closeModal = () => {
-    if (modal.classList.contains('hidden')) return;
+    if (modal.classList.contains('hidden') || modal.getAttribute('aria-hidden') === 'true') return;
 
-    modal.classList.add('hidden');
-    modal.classList.remove('flex');
+    modal.classList.remove('is-open');
     modal.setAttribute('aria-hidden', 'true');
     modal.inert = true;
     document.body.classList.remove('overflow-hidden');
     if (lastTrigger) lastTrigger.focus();
+
+    closeTimer = window.setTimeout(() => {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      closeTimer = null;
+    }, closeDelay);
   };
 
   triggers.forEach((trigger) => {
@@ -313,15 +351,23 @@ function initProjectImagePreview() {
       }
 
       lastTrigger = trigger;
+      window.clearTimeout(closeTimer);
+      closeTimer = null;
       title.textContent = projectTitle;
       image.src = projectImage;
       image.alt = `Preview ${projectTitle}`;
       modal.classList.remove('hidden');
       modal.classList.add('flex');
+      modal.classList.remove('is-open');
       modal.setAttribute('aria-hidden', 'false');
       modal.inert = false;
       document.body.classList.add('overflow-hidden');
       closeButton.focus();
+      window.requestAnimationFrame(() => {
+        window.requestAnimationFrame(() => {
+          if (modal.getAttribute('aria-hidden') === 'false') modal.classList.add('is-open');
+        });
+      });
     });
   });
 
@@ -895,6 +941,7 @@ function initScrollSpy() {
 function initScrollReveal() {
   const targets = document.querySelectorAll('.reveal, .reveal-slow, #quote .quote-line');
   if (!targets.length) return;
+  const threshold = document.querySelector('.project-grid') ? 0.1 : 0.15;
 
   if (!('IntersectionObserver' in window)) {
     targets.forEach((el) => el.classList.add('is-visible'));
@@ -911,7 +958,7 @@ function initScrollReveal() {
         }
       });
     },
-    { threshold: 0.15, rootMargin: '0px 0px -40px 0px' }
+    { threshold, rootMargin: '0px 0px -40px 0px' }
   );
 
   // Jeda singkat agar transisi awal di #home terlihat halus saat halaman pertama kali dibuka
