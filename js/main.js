@@ -63,6 +63,8 @@ document.addEventListener('DOMContentLoaded', () => {
   initMoreLists();
   initAchievementMore();
   initCertificateLightbox();
+  initProjectImagePreview();
+  initEmailCopy();
   initBackgroundMusicPlayer();
   initEducationGallery();
 });
@@ -267,6 +269,101 @@ function initCertificateLightbox() {
   });
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape') closeModal();
+  });
+}
+
+/**
+ * Membuka preview gambar pada proyek UI/UX.
+ */
+function initProjectImagePreview() {
+  const triggers = document.querySelectorAll('[data-project-preview]');
+  if (!triggers.length) return;
+
+  const modal = document.getElementById('project-image-modal');
+  const title = document.getElementById('project-image-modal-title');
+  const image = document.getElementById('project-image-modal-image');
+  const closeButton = modal && modal.querySelector('[data-project-modal-close]');
+
+  if (!modal || !title || !image || !closeButton) {
+    console.error('Project image preview is missing a required element.');
+    return;
+  }
+
+  let lastTrigger = null;
+
+  const closeModal = () => {
+    if (modal.classList.contains('hidden')) return;
+
+    modal.classList.add('hidden');
+    modal.classList.remove('flex');
+    modal.setAttribute('aria-hidden', 'true');
+    modal.inert = true;
+    document.body.classList.remove('overflow-hidden');
+    if (lastTrigger) lastTrigger.focus();
+  };
+
+  triggers.forEach((trigger) => {
+    trigger.addEventListener('click', () => {
+      const projectTitle = trigger.dataset.projectTitle;
+      const projectImage = trigger.dataset.projectImage;
+
+      if (!projectTitle || !projectImage) {
+        console.error('Project image preview is missing its title or image source.');
+        return;
+      }
+
+      lastTrigger = trigger;
+      title.textContent = projectTitle;
+      image.src = projectImage;
+      image.alt = `Preview ${projectTitle}`;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      modal.setAttribute('aria-hidden', 'false');
+      modal.inert = false;
+      document.body.classList.add('overflow-hidden');
+      closeButton.focus();
+    });
+  });
+
+  closeButton.addEventListener('click', closeModal);
+  modal.addEventListener('click', (event) => {
+    if (event.target === modal) closeModal();
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') closeModal();
+  });
+}
+
+/**
+ * Menyalin alamat email dari bagian kontak.
+ */
+function initEmailCopy() {
+  const button = document.querySelector('[data-copy-email]');
+  if (!button) return;
+
+  const label = button.querySelector('[data-copy-email-label]');
+  if (!label) {
+    console.error('Email copy button is missing its label.');
+    return;
+  }
+
+  let resetTimer;
+
+  button.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText('farhangentong6@gmail.com');
+      label.textContent = 'Disalin!';
+      button.classList.remove('text-slate-600', 'dark:text-slate-300');
+      button.classList.add('text-emerald-700', 'dark:text-emerald-300');
+      window.clearTimeout(resetTimer);
+      resetTimer = window.setTimeout(() => {
+        label.textContent = 'Salin';
+        button.classList.remove('text-emerald-700', 'dark:text-emerald-300');
+        button.classList.add('text-slate-600', 'dark:text-slate-300');
+      }, 2000);
+    } catch (error) {
+      console.error('Failed to copy the contact email to the clipboard.', error);
+    }
   });
 }
 

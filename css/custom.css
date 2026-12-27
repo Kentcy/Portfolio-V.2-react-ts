@@ -214,6 +214,21 @@
   transform: scale(1);
 }
 
+.project-image-modal-content {
+  animation: projectImageModalIn 180ms ease-out both;
+}
+
+@keyframes projectImageModalIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
 @keyframes eq-bounce {
   0%,
   100% {
@@ -247,6 +262,10 @@
   .certificate-lightbox,
   .certificate-lightbox-content {
     transition-duration: 0.01ms;
+  }
+
+  .project-image-modal-content {
+    animation: none;
   }
 
   .mini-music-player.is-playing .music-equalizer span {
