@@ -1,37 +1,61 @@
-# Portfolio Website — Muhamad Farhan
+# Portofolio Web — Muhamad Farhan
 
-Website portofolio pribadi untuk menampilkan profil, pengalaman organisasi dan volunteer, sertifikasi, serta proyek pengembangan web dan UI/UX.
+Website portofolio pribadi untuk menampilkan profil, pengalaman, sertifikasi, dan proyek Muhamad Farhan.
 
-- **Live Demo:** `https://kentcy.github.io/portofolio/`
-- **Repository:** `https://github.com/Kentcy/portofolio`
+- **Situs:** <https://kentcy.github.io/portofolio/>
+- **Repository:** <https://github.com/Kentcy/portofolio>
 
-## Deskripsi Aplikasi (Application Description)
+## Halaman dan Fitur
 
-Website ini terdiri dari tiga halaman utama:
+### Landing page — `index.html`
 
-- **Halaman utama (`index.html`)** menampilkan profil singkat dengan desain minimalis, navigasi responsif, dukungan dark mode, dan preview tiga proyek unggulan. Tautan **View All Projects** membuka daftar proyek lengkap.
-- **Halaman profil (`about.html`)** berisi informasi akademik, keterampilan, pencapaian, serta pengalaman organisasi dan volunteer. Bagian tertentu menyediakan tombol **Lihat Selengkapnya** untuk menampilkan item tambahan. Halaman ini juga memiliki lebih dari 10 kartu sertifikasi dan kompetisi dengan modal/lightbox hybrid untuk melihat gambar maupun dokumen PDF.
-- **Halaman proyek (`projects.html`)** menampilkan daftar proyek lengkap, termasuk *Wedding Invitation Website*, *Company Profile Website*, *Kalkulator JavaScript*, dan *UI/UX Case Study* yang berstatus *Coming Soon*.
+- Desain minimalis dengan dukungan dark mode dan navigasi responsif.
+- Bagian Projects menampilkan tiga proyek unggulan:
+  - **Wedding Invitation Website** — badge *Front-End Project*.
+  - **Company Profile Website** — badge *Front-End Project*.
+  - **Personal Finance Dashboard** — badge *UI/UX Design*.
+- Thumbnail proyek dapat dibuka dalam modal preview gambar.
+- Bagian kontak **Mari Terhubung** menyediakan tautan email `farhangentong6@gmail.com` dan tombol **Salin**. Setelah berhasil menyalin email, tombol menampilkan notifikasi **Disalin!**.
 
-Setiap halaman menyediakan area kontak dan footer, serta tombol **Back to Top**.
+### Halaman profil — `about.html`
 
-## Technology Stack
+- Memuat profil akademik, keterampilan, pencapaian, serta pengalaman organisasi dan volunteer.
+- Daftar pencapaian dan pengalaman memiliki kontrol **Lihat Selengkapnya** untuk menampilkan item tambahan.
+- Kartu sertifikasi dan kompetisi menggunakan modal/lightbox hybrid untuk melihat gambar maupun dokumen PDF.
+- Menyediakan pemutar musik latar dan galeri foto pendidikan.
 
-- **Markup & Structure:** HTML5
-- **Styling:** Tailwind CSS melalui CDN dan Custom CSS (`css/custom.css`)
-- **Interactivity:** Vanilla JavaScript (`js/main.js`)
-- **Deployment / Hosting:** GitHub Pages
+### Showcase proyek — `projects.html`
 
-## Library & Tools yang Digunakan
+Menampilkan delapan proyek dalam tiga kategori:
 
-- **Tailwind CSS Play CDN** untuk utility CSS dan konfigurasi tema.
-- **Inter, system-ui, -apple-system, sans-serif** sebagai urutan font pada konfigurasi Tailwind. Tidak ada font CDN eksternal yang dimuat.
-- **Browser Web APIs** seperti `localStorage`, `IntersectionObserver`, dan elemen audio untuk mendukung interaksi, tema, animasi saat scroll, dan pemutar musik.
-- **Visual Studio Code** dan ekstensi **Live Server** dapat digunakan untuk pengembangan lokal.
+- **Front-End Project:** Wedding Invitation Website, Company Profile Website, dan Kalkulator JavaScript.
+- **Python / BI & Backend RBAC:**
+  - Predictive BI Churn System.
+  - RBAC Sales Intelligence App.
+  - Keduanya memiliki tautan Live Demo di Streamlit dan GitHub Repo.
+- **UI/UX Design (Figma):**
+  - Personal Finance Dashboard.
+  - UI Perpustakaan.
+  - UI/UX Competition Design.
+  - Setiap proyek memiliki satu tombol **Lihat di Figma** dan thumbnail yang membuka modal preview gambar non-fullscreen.
 
-Tidak ditemukan dependensi library JavaScript eksternal lain yang dimuat oleh halaman.
+### Fitur global
 
-## Arsitektur dan Struktur File
+- Animasi scroll-in dan scroll-out berulang berbasis `IntersectionObserver`.
+- Tombol **Back to Top** yang tersembunyi di posisi paling atas, muncul setelah halaman di-scroll, dan menggunakan transisi fade/slide serta scroll halus.
+- Footer kontak tersedia di seluruh halaman.
+- Preferensi dark mode disimpan menggunakan `localStorage`.
+
+## Teknologi dan Library
+
+- **HTML5** untuk struktur halaman.
+- **Tailwind CSS Play CDN** dan **Custom CSS** (`css/custom.css`) untuk styling.
+- **Vanilla JavaScript** (`js/main.js`) untuk navigasi tema, interaksi, modal, animasi, dan fitur salin email.
+- **Browser Web APIs**, termasuk `localStorage`, `IntersectionObserver`, Clipboard API, dan elemen audio.
+- **GitHub Pages** untuk hosting situs statis.
+- Tidak ada dependensi library JavaScript eksternal lain yang dimuat oleh halaman.
+
+## Struktur Repository
 
 ```text
 portofolio/
@@ -50,9 +74,17 @@ portofolio/
     │   └── about-music.mp3
     ├── cv/
     │   └── CV_Muhamad_Farhan.pdf
+    ├── foto_projek/
+    │   ├── financeprojek.jpg
+    │   ├── perpusui.jpg
+    │   ├── predictive-bi-churn-system.jpg
+    │   ├── project-company-profile.jpg
+    │   ├── project-kalkulator.jpg
+    │   ├── projectwedding.jpg
+    │   ├── rbac-sales-intelligence-app.jpg
+    │   └── uilomba.jpg
     ├── img/
     │   ├── .gitkeep
-    │   ├── cv/  (folder kosong)
     │   ├── about-preview.jpg
     │   ├── edu-1.jpg
     │   ├── edu-2.jpg
@@ -60,9 +92,6 @@ portofolio/
     │   ├── Organisasi1.jpg
     │   ├── Organisasi2.jpg
     │   ├── profile.jpg
-    │   ├── project-company-profile.jpg
-    │   ├── project-kalkulator.jpg
-    │   ├── projectwedding.jpg
     │   ├── volunteer1.jpg
     │   ├── volunteer2.jpg
     │   └── volunteer3.jpg
@@ -82,14 +111,9 @@ portofolio/
         └── Tebet Ecopark, Jakarta Selatan_M.Farhan.pdf
 ```
 
-- `index.html`, `about.html`, dan `projects.html` adalah halaman utama, profil, dan daftar proyek.
-- `css/custom.css` berisi animasi serta gaya komponen khusus yang melengkapi Tailwind CSS.
-- `js/main.js` mengatur interaksi bersama, termasuk dark mode, navigasi, toggle konten, lightbox sertifikat, galeri, dan pemutar musik.
-- `assets/img/`, `assets/audio/`, dan `assets/cv/` menyimpan gambar, musik, serta berkas CV yang dipakai situs.
-- `assets/sertif_keahlian/` dan `assets/sertif_volunteer&organisasi/` menyimpan gambar dan PDF sertifikat/kompetisi.
-- `googlecc6fd721d8f07d6b.html` adalah berkas verifikasi Google Search Console.
+`googlecc6fd721d8f07d6b.html` digunakan untuk verifikasi Google Search Console. Gambar proyek berada di `assets/foto_projek/`, sedangkan gambar profil, pendidikan, organisasi, dan volunteer berada di `assets/img/`.
 
-## Cara Menjalankan di Lokal
+## Menjalankan Secara Lokal
 
 1. Clone repository:
 
@@ -97,12 +121,12 @@ portofolio/
    git clone https://github.com/Kentcy/portofolio.git
    ```
 
-2. Buka folder `portofolio` di Visual Studio Code.
+2. Buka folder repository di Visual Studio Code.
 3. Pasang ekstensi **Live Server** jika belum tersedia.
 4. Klik kanan `index.html`, lalu pilih **Open with Live Server**.
 
-Tailwind CSS dimuat melalui CDN, jadi koneksi internet diperlukan saat membuka situs.
+Tailwind CSS dimuat melalui CDN, jadi koneksi internet diperlukan saat menjalankan situs.
 
-## Catatan Deployment
+## Deployment
 
-Project dipublikasikan melalui GitHub Pages dari branch `main`; branch `backup` digunakan sebagai titik simpanan aman. GitHub Pages menyajikan situs statis dari root repository. Nama dan path file aset bersifat *case-sensitive*, sehingga kapitalisasi serta ejaan pada referensi aset harus sama persis dengan nama file.
+Situs di-deploy melalui GitHub Pages dari branch `main` di root repository. Nama file dan path aset bersifat *case-sensitive*; kapitalisasi serta ejaan pada referensi harus sama persis dengan nama file.
