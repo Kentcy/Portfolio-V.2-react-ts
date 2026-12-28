@@ -106,6 +106,12 @@ Perintah `build` menjalankan pemeriksaan TypeScript sebelum membuat hasil build 
 npm run lint
 ```
 
+## Deployment ke GitHub Pages
+
+Workflow [`.github/workflows/deploy.yml`](./.github/workflows/deploy.yml) akan membangun dan menerbitkan folder `dist` secara otomatis setiap kali ada push ke branch `main`. Untuk deployment pertama, pastikan pengaturan repository **Settings → Pages → Build and deployment → Source** menggunakan **GitHub Actions**.
+
+Website diterbitkan di [https://kentcy.github.io/Portfolio-V.2-react-ts/](https://kentcy.github.io/Portfolio-V.2-react-ts/).
+
 ## Kredit & Kontak
 
 - **Nama:** Muhamad Farhan

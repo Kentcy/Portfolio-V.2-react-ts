@@ -6,6 +6,7 @@ import CertificateModal from '../components/CertificateModal'
 import { aboutProfile, achievements, certificates, experiences, skillCategories } from '../data/about'
 import { useMusic } from '../context/useMusic'
 import { formatAudioTime, MUSIC_TITLE } from '../utils/music'
+import { publicAssetUrl } from '../utils/publicAssetUrl'
 import type { Certificate, CertificateDocument } from '../data/about'
 
 const linkedinExperience = 'https://www.linkedin.com/in/muhamad-farhan-kentcy/details/experience/'
@@ -97,7 +98,7 @@ export default function About() {
               className={`relative block aspect-[4/3] w-full overflow-hidden rounded-2xl bg-slate-200 transition-colors dark:bg-slate-800 ${introPhotoColor ? 'ring-2 ring-indigo-500/40 shadow-xl shadow-indigo-500/15' : 'ring-1 ring-slate-200 dark:ring-slate-700'}`}
             >
               <motion.img
-                src="/assets/img/about-preview.jpg"
+                src={publicAssetUrl('assets/img/about-preview.jpg')}
                 alt="Muhamad Farhan"
                 loading="lazy"
                 animate={{ filter: introPhotoColor ? 'grayscale(0%)' : 'grayscale(100%)' }}
@@ -377,7 +378,7 @@ export default function About() {
                     className="basis-0 min-w-0 cursor-pointer overflow-hidden rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500"
                   >
                     <motion.img
-                      src={`/assets/img/${image}`}
+                      src={publicAssetUrl(`assets/img/${image}`)}
                       alt={`Foto kampus Universitas Binaniaga Indonesia ${index + 1}`}
                       loading="lazy"
                       animate={{ filter: active ? 'grayscale(0%)' : 'grayscale(100%)', scale: active ? 1.04 : 1 }}

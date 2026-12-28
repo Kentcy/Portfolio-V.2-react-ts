@@ -90,18 +90,21 @@ export default function Navbar() {
           {links.map(({ id, label, icon: Icon, href }) => {
             const active = activeSection === id
             return (
-              <a
+              <Link
                 key={id}
-                href={href}
+                to={`/${href}`}
                 aria-label={label}
                 aria-current={active ? 'location' : undefined}
                 title={label}
-                onClick={() => setActiveSection(id)}
+                onClick={() => {
+                  setActiveSection(id)
+                  document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
+                }}
                 className={`relative flex h-10 w-10 items-center justify-center rounded-xl transition ${active ? 'text-white' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-700 dark:hover:text-white'}`}
               >
                 {active && <motion.span layoutId="sidebar-active-indicator" transition={{ type: 'spring', stiffness: 500, damping: 36 }} className="absolute inset-0 rounded-xl bg-indigo-600" />}
                 <span className="relative z-10"><Icon size={19} strokeWidth={1.8} /></span>
-              </a>
+              </Link>
             )
           })}
           <span aria-hidden="true" className="my-1 h-px w-8 bg-slate-200 dark:bg-slate-700" />
@@ -192,9 +195,13 @@ export default function Navbar() {
           return (
             <Link
               key={id}
-              to={isLandingPage ? href : page}
+              to={isLandingPage ? `/${href}` : page}
               aria-current={active ? 'page' : undefined}
-              onClick={() => isLandingPage && setActiveSection(id)}
+              onClick={() => {
+                if (!isLandingPage) return
+                setActiveSection(id)
+                document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
+              }}
               className={`flex min-w-[3.4rem] flex-col items-center gap-0.5 rounded-xl px-2.5 py-1.5 text-[11px] font-medium transition ${active ? 'bg-indigo-600 text-white' : 'text-slate-600 dark:text-slate-300'}`}
             >
               <Icon size={16} strokeWidth={1.8} />

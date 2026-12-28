@@ -4,6 +4,7 @@ import { Link, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import ProjectCard from '../components/ProjectCard'
 import { projects } from '../data/projects'
+import { publicAssetUrl } from '../utils/publicAssetUrl'
 
 const featuredProjects = projects.filter((project) => project.featured)
 
@@ -60,8 +61,8 @@ export default function Home() {
             <p className="max-w-xl text-base leading-relaxed text-slate-600 dark:text-slate-300">Mahasiswa Sistem Informasi (Semester 5, FINKOM UNBIN) asal Kota Bogor yang berfokus membangun antarmuka web modern, responsif, dan terus berkembang menuju Full-Stack Developer.</p>
             <div className="flex flex-wrap items-center gap-3 pt-2">
               <Link to="/projects" className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 dark:focus:ring-offset-slate-950">Lihat Projects <MoveRight size={16} /></Link>
-              <a href="#contact" className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-700 transition hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700">Hubungi Saya</a>
-              <a href="/assets/cv/CV_Muhamad_Farhan.pdf" download="CV_Muhamad_Farhan.pdf" className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-transparent px-5 py-3 text-sm font-semibold text-slate-700 transition hover:bg-slate-100 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"><Download size={16} /> Download CV</a>
+              <Link to="/#contact" className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-700 transition hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700">Hubungi Saya</Link>
+              <a href={publicAssetUrl('assets/cv/CV_Muhamad_Farhan.pdf')} download="CV_Muhamad_Farhan.pdf" className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-transparent px-5 py-3 text-sm font-semibold text-slate-700 transition hover:bg-slate-100 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"><Download size={16} /> Download CV</a>
             </div>
           </div>
           <div className="order-1 flex justify-center md:order-2 md:col-span-5 md:justify-end">
@@ -77,7 +78,7 @@ export default function Home() {
                 transition={{ type: 'spring', stiffness: 260, damping: 20 }}
                 className={`block w-full overflow-hidden rounded-full border-2 bg-slate-200 dark:bg-slate-800 ${profileActive ? 'border-indigo-500' : 'border-slate-200 dark:border-slate-800'}`}
               >
-                <img src="/assets/img/profile.jpg" alt="Foto Profil Muhamad Farhan" className={`aspect-square w-full object-cover transition duration-500 hover:grayscale-0 ${profileActive ? '' : 'grayscale'}`} />
+                <img src={publicAssetUrl('assets/img/profile.jpg')} alt="Foto Profil Muhamad Farhan" className={`aspect-square w-full object-cover transition duration-500 hover:grayscale-0 ${profileActive ? '' : 'grayscale'}`} />
               </motion.button>
               <span className="absolute bottom-3 right-0 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-600 shadow dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300"> kabupaten bogor, Indonesia</span>
             </div>
@@ -116,7 +117,7 @@ export default function Home() {
               className={`group relative block w-full cursor-pointer overflow-hidden rounded-2xl border bg-slate-200 transition-colors dark:bg-slate-800 ${aboutPhotoColor ? 'border-indigo-500/40 ring-2 ring-indigo-500/40 shadow-xl shadow-indigo-500/15' : 'border-slate-200/80 dark:border-slate-700/80'}`}
             >
               <motion.img
-                src="/assets/img/about-preview.jpg"
+                src={publicAssetUrl('assets/img/about-preview.jpg')}
                 alt="Preview Tentang Muhamad Farhan"
                 loading="lazy"
                 animate={{ filter: aboutPhotoColor ? 'grayscale(0%)' : 'grayscale(100%)' }}

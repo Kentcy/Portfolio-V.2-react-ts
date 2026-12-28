@@ -1,3 +1,5 @@
+import { publicAssetUrl } from '../utils/publicAssetUrl'
+
 export interface SkillCategory {
   id: 'web' | 'uiux' | 'backend' | 'tools'
   title: string
@@ -75,7 +77,7 @@ export const certificates: Certificate[] = [
     date: '09 Februari 2025 (Berlaku s.d. Feb 2028)',
     description: 'Membangun aplikasi front-end web interaktif dengan manipulasi DOM, event, dan Web Storage (45 jam).',
     details: 'Menguasai Browser Object Model (BOM), Document Object Model (DOM), interaktivitas berbasis Event, dan penyimpanan data menggunakan Web Storage serta lulus submission proyek akhir.',
-    documents: [{ label: 'Sertifikat PDF', file: '/assets/sertif_keahlian/frontend.pdf' }],
+    documents: [{ label: 'Sertifikat PDF', file: publicAssetUrl('assets/sertif_keahlian/frontend.pdf') }],
     verificationUrl: 'https://www.dicoding.com/certificates/98XWEG83LXM3',
   },
   {
@@ -84,7 +86,7 @@ export const certificates: Certificate[] = [
     date: '13 Januari 2025 (Berlaku s.d. Jan 2028)',
     description: 'Menguasai fondasi JavaScript untuk pengembangan aplikasi web dan Node.js (46 jam).',
     details: 'Mempelajari sintaksis dasar, struktur data, function, OOP, Functional Programming, asynchronous process (Promise & async-await), modularisasi ES Module, hingga code quality.',
-    documents: [{ label: 'Sertifikat PDF', file: '/assets/sertif_keahlian/sertifikat%20js.pdf' }],
+    documents: [{ label: 'Sertifikat PDF', file: publicAssetUrl('assets/sertif_keahlian/sertifikat%20js.pdf') }],
     verificationUrl: 'https://www.dicoding.com/certificates/QLZ931QN7Z5D',
   },
   {
@@ -93,7 +95,7 @@ export const certificates: Certificate[] = [
     date: '26 November 2024 (Berlaku s.d. Nov 2027)',
     description: 'Fondasi pembuatan website modern menggunakan HTML semantik, CSS, dan Flexbox responsif (41 jam).',
     details: 'Mendalami struktur dokumen HTML semantik, styling CSS, box model, positioning, media query, serta layout responsif menggunakan Flexbox.',
-    documents: [{ label: 'Sertifikat PDF', file: '/assets/sertif_keahlian/dasar_pemogramanweb.pdf' }],
+    documents: [{ label: 'Sertifikat PDF', file: publicAssetUrl('assets/sertif_keahlian/dasar_pemogramanweb.pdf') }],
     verificationUrl: 'https://www.dicoding.com/certificates/N9ZOYJJO8PG5',
   },
   {
@@ -102,7 +104,7 @@ export const certificates: Certificate[] = [
     date: '12 Februari 2025 (Berlaku s.d. Feb 2028)',
     description: 'Memahami konsep dasar Artificial Intelligence, data untuk AI, Machine Learning, dan Deep Learning (10 jam).',
     details: 'Mengidentifikasi konsep penting dalam kecerdasan buatan (AI), pemanfaatan data, pengantar Machine Learning, hingga penerapan dasar Deep Learning.',
-    documents: [{ label: 'Sertifikat PDF', file: '/assets/sertif_keahlian/basic_ai.pdf' }],
+    documents: [{ label: 'Sertifikat PDF', file: publicAssetUrl('assets/sertif_keahlian/basic_ai.pdf') }],
     verificationUrl: 'https://www.dicoding.com/certificates/2VX3K610VXYQ',
   },
   {
@@ -111,7 +113,7 @@ export const certificates: Certificate[] = [
     date: '03 Juni 2025 (Berlaku s.d. Jun 2028)',
     description: 'Membuat visualisasi data efektif menggunakan Google Sheets sesuai praktik terbaik industri (16 jam).',
     details: 'Mengolah data dengan Google Sheets, memilih visual yang tepat, menerapkan prinsip Gestalt dan Preattentive Attributes, serta menyusun cerita dan visualisasi data yang efektif.',
-    documents: [{ label: 'Sertifikat PDF', file: '/assets/sertif_keahlian/visual_data.pdf' }],
+    documents: [{ label: 'Sertifikat PDF', file: publicAssetUrl('assets/sertif_keahlian/visual_data.pdf') }],
     verificationUrl: 'https://www.dicoding.com/certificates/1RXYE5O8QZVM',
   },
   {
@@ -120,7 +122,7 @@ export const certificates: Certificate[] = [
     date: 'November 2026 · No. 736.470/B-1/UINIC/HMPS-IT/UIN-SK/XI/2026',
     description: "Peserta cabang lomba UI/UX Design Competition UINIC 8.0 bertema 'Designing Human-Centered Digital Experiences for a Sustainable Future'.",
     details: "Berpartisipasi sebagai peserta dalam cabang lomba UI/UX Design Competition UINIC 8.0 bersama tim dengan tema 'Designing Human-Centered Digital Experiences for a Sustainable Future', diselenggarakan oleh HMPS Informatika UIN Sunan Kalijaga.",
-    documents: [{ label: 'Lihat sertifikat', file: '/assets/sertif_keahlian/lombaui.jpg' }],
+    documents: [{ label: 'Lihat sertifikat', file: publicAssetUrl('assets/sertif_keahlian/lombaui.jpg') }],
   },
   {
     title: 'Pekan Olahraga Binaniaga & Diesnatalis UNBIN',
@@ -128,7 +130,7 @@ export const certificates: Certificate[] = [
     date: '26 April 2026',
     description: 'Penghargaan atas partisipasi dalam kegiatan Pekan Olahraga Binaniaga & Diesnatalis Universitas Binaniaga Indonesia.',
     details: 'Berpartisipasi dalam kegiatan Pekan Olahraga Binaniaga & Diesnatalis Universitas Binaniaga Indonesia yang diselenggarakan pada 26 April 2026.',
-    documents: [{ label: 'Sertifikat PDF', file: '/assets/sertif_volunteer&organisasi/e-sertifikat%20pob%202025-44.pdf' }],
+    documents: [{ label: 'Sertifikat PDF', file: publicAssetUrl('assets/sertif_volunteer&organisasi/e-sertifikat%20pob%202025-44.pdf') }],
   },
   {
     title: 'Peserta Gathering Nasional TurunTangan 2025',
@@ -136,7 +138,7 @@ export const certificates: Certificate[] = [
     date: '13 Februari 2026',
     description: 'Apresiasi atas partisipasi dan kontribusi aktif dalam Gathering Nasional TurunTangan 2025.',
     details: 'Mengikuti Gathering Nasional TurunTangan 2025 dan berkontribusi aktif dalam forum nasional. Sertifikat apresiasi diterbitkan di Jakarta pada 13 Februari 2026.',
-    documents: [{ label: 'Sertifikat PDF', file: '/assets/sertif_volunteer&organisasi/gatnas_sertif.pdf' }],
+    documents: [{ label: 'Sertifikat PDF', file: publicAssetUrl('assets/sertif_volunteer&organisasi/gatnas_sertif.pdf') }],
   },
   {
     title: 'Green Generation Indonesia Forum & Beraksi',
@@ -145,8 +147,8 @@ export const certificates: Certificate[] = [
     description: 'Partisipasi dalam International Green Forum dan Green Generation Beraksi 2026.',
     details: 'Mengikuti International Green Forum, webinar internasional Green Generation Indonesia pada 27 Desember 2025, serta Green Generation Beraksi 2026 pada 1 Januari 2026.',
     documents: [
-      { label: 'Sertifikat International Green Forum', file: '/assets/sertif_volunteer&organisasi/Jawa%20Barat_Muhammad%20Farhan.pdf' },
-      { label: 'Sertifikat Green Generation Beraksi', file: '/assets/sertif_volunteer&organisasi/Tebet%20Ecopark,%20Jakarta%20Selatan_M.Farhan.pdf' },
+      { label: 'Sertifikat International Green Forum', file: publicAssetUrl('assets/sertif_volunteer&organisasi/Jawa%20Barat_Muhammad%20Farhan.pdf') },
+      { label: 'Sertifikat Green Generation Beraksi', file: publicAssetUrl('assets/sertif_volunteer&organisasi/Tebet%20Ecopark,%20Jakarta%20Selatan_M.Farhan.pdf') },
     ],
   },
   {
@@ -155,7 +157,7 @@ export const certificates: Certificate[] = [
     date: '14 Desember 2025',
     description: 'Peserta Workshop Junk Journal TurunTangan Jakarta.',
     details: 'Berpartisipasi dalam Workshop Junk Journal TurunTangan Jakarta pada 14 Desember 2025.',
-    documents: [{ label: 'Lihat sertifikat', file: '/assets/sertif_volunteer&organisasi/junkjournal_ttj.png' }],
+    documents: [{ label: 'Lihat sertifikat', file: publicAssetUrl('assets/sertif_volunteer&organisasi/junkjournal_ttj.png') }],
   },
   {
     title: 'Pengabdian Masyarakat & BEM Mengajar',
@@ -163,7 +165,7 @@ export const certificates: Certificate[] = [
     date: '2026',
     description: 'Peserta kegiatan bertema Pemuda Bergerak, Desa Terdampak.',
     details: 'Mengikuti kegiatan Pengabdian Masyarakat & BEM Mengajar yang diselenggarakan oleh BEM UBSI Bogor dengan tema “Pemuda Bergerak, Desa Terdampak” pada tahun 2026.',
-    documents: [{ label: 'Sertifikat PDF', file: '/assets/sertif_volunteer&organisasi/pkmubsi.pdf' }],
+    documents: [{ label: 'Sertifikat PDF', file: publicAssetUrl('assets/sertif_volunteer&organisasi/pkmubsi.pdf') }],
   },
 ]
 
@@ -174,7 +176,7 @@ export const experiences: Experience[] = [
     organization: 'BEM KM UNBIN',
     summary: 'Memimpin program kementerian dan kegiatan kolaborasi mahasiswa di tingkat kampus.',
     details: 'Memimpin Kementerian Luar Kampus dengan empat program utama: seminar literasi digital dan keamanan siber, lapak baca rutin, PKM selama enam hari, serta kajian advokasi ke Pemda. Juga menjadi Ketua Pelaksana Makrab dan Campus Meet Up.',
-    image: '/assets/img/Organisasi1.jpg',
+    image: publicAssetUrl('assets/img/Organisasi1.jpg'),
   },
   {
     period: '2026',
@@ -182,7 +184,7 @@ export const experiences: Experience[] = [
     organization: 'BEM se-Bogor',
     summary: 'Berkolaborasi dengan jejaring mahasiswa untuk kajian strategis dan advokasi kebijakan.',
     details: 'Berkolaborasi dalam forum aliansi BEM se-Bogor (BSB), termasuk penyusunan dokumen kajian strategis isu pendidikan dan advokasi kebijakan daerah.',
-    image: '/assets/img/Organisasi2.jpg',
+    image: publicAssetUrl('assets/img/Organisasi2.jpg'),
   },
   {
     period: '6 Bulan',
@@ -190,7 +192,7 @@ export const experiences: Experience[] = [
     organization: 'TurunTangan Kota Bogor (Batch 2)',
     summary: 'Mengelola sumber daya manusia internal dan relawan serta terlibat dalam tim kegiatan.',
     details: 'Mengelola sumber daya manusia internal dan relawan (Human Resource and Volunteer), menjadi tim logistik, serta membawakan orasi tim di sesi utama TurunTangan Festival.',
-    image: '/assets/img/volunteer1.jpg',
+    image: publicAssetUrl('assets/img/volunteer1.jpg'),
   },
   {
     period: '2025',
@@ -198,7 +200,7 @@ export const experiences: Experience[] = [
     organization: 'TurunTangan',
     summary: 'Mengikuti program nasional untuk memperkuat jejaring relawan dan kolaborasi sosial.',
     details: 'Mengikuti program Gathering Nasional selama satu bulan penuh untuk memperkuat jejaring kerelawanan dan kolaborasi sosial lintas daerah.',
-    image: '/assets/img/volunteer2.jpg',
+    image: publicAssetUrl('assets/img/volunteer2.jpg'),
   },
   {
     period: '2025',
@@ -206,7 +208,7 @@ export const experiences: Experience[] = [
     organization: 'Peringatan Hari Ibu',
     summary: 'Menjadi pembawa acara sukarela dalam kegiatan peringatan Hari Ibu.',
     details: 'Dipercaya menjadi pembawa acara (MC) sukarela pada kegiatan peringatan Hari Ibu, menjaga alur acara tetap kondusif, hangat, dan interaktif.',
-    image: '/assets/img/volunteer3.jpg',
+    image: publicAssetUrl('assets/img/volunteer3.jpg'),
   },
 ]
 

@@ -1,4 +1,4 @@
-import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom'
+import { HashRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import BackToTop from './components/BackToTop'
@@ -31,10 +31,10 @@ function RoutedApp() {
 
 export default function App() {
   return (
-    <BrowserRouter>
+    <HashRouter>
       <MusicProvider>
         <RoutedApp />
       </MusicProvider>
-    </BrowserRouter>
+    </HashRouter>
   )
 }

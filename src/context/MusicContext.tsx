@@ -1,7 +1,8 @@
 import { useCallback, useMemo, useRef, useState, type ReactNode } from 'react'
 import { MusicContext } from './music-context'
+import { publicAssetUrl } from '../utils/publicAssetUrl'
 
-const MUSIC_SOURCE = '/assets/audio/about-music.mp3'
+const MUSIC_SOURCE = publicAssetUrl('assets/audio/about-music.mp3')
 
 export function MusicProvider({ children }: { children: ReactNode }) {
   const audioRef = useRef<HTMLAudioElement>(null)
