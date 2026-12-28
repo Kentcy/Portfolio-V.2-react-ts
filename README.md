@@ -1,132 +1,116 @@
-# Portofolio Web — Muhamad Farhan
+# Portfolio Website v2 — Muhamad Farhan
 
-Website portofolio pribadi untuk menampilkan profil, pengalaman, sertifikasi, dan proyek Muhamad Farhan.
+Portofolio pribadi yang dibangun ulang dari HTML, CSS, dan JavaScript vanilla menjadi aplikasi React dengan Vite dan TypeScript. Versi ini berfokus pada desain modern dan responsif, interaksi yang nyaman, serta animasi dan transisi yang halus.
 
-- **Situs:** <https://kentcy.github.io/portofolio/>
-- **Repository:** <https://github.com/Kentcy/portofolio>
+[![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=white)](https://react.dev/)
+[![Vite](https://img.shields.io/badge/Vite-8-646CFF?logo=vite&logoColor=white)](https://vite.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-7-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4-06B6D4?logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
+[![Framer Motion](https://img.shields.io/badge/Framer_Motion-15-EF008F?logo=framer&logoColor=white)](https://www.framer.com/motion/)
 
-## Halaman dan Fitur
+## Fitur Utama
 
-### Landing page — `index.html`
+- **Halaman dan navigasi:** routing multi-halaman dengan React Router pada `/`, `/about`, dan `/projects`.
+- **Light Mode dan Dark Mode:** tema tersimpan di `localStorage`, dengan transisi warna yang halus.
+- **Navigasi responsif:** Scroll Spy pada floating sidebar di desktop untuk landing page, serta floating bottom navbar untuk perangkat mobile.
+- **Animasi interaktif:** scroll reveal, staggered list, hover dan tap, serta animasi masuk konten menggunakan Framer Motion.
+- **Global Music Player:** pemutar musik berbasis elemen audio HTML5 dan React Context yang tetap berjalan saat berpindah halaman. Kontrol Play/Pause tersedia di sidebar, dengan seek bar di sidebar dan widget **Now Playing** pada halaman About.
+- **Portofolio proyek:** halaman proyek dengan filter kategori, tombol menuju demo/repository/Figma, dan preview gambar lewat modal non-fullscreen. Thumbnail pada seluruh kartu proyek dapat dibuka.
+- **Preview sertifikat:** detail sertifikat dapat dibuka dalam modal yang mendukung dokumen gambar maupun PDF.
+- **Konten About:** informasi pendidikan, skills dan tools, pengalaman, organisasi, sertifikasi, serta pencapaian.
+- **Kontak interaktif:** footer kontak ditampilkan di landing page, dilengkapi tombol salin email dengan feedback berhasil atau gagal dan tautan media sosial.
+- **Aksesibilitas dasar:** navigasi menggunakan tautan dan tombol, label untuk kontrol interaktif, serta dukungan menutup modal dengan tombol Escape.
 
-- Desain minimalis dengan dukungan dark mode dan navigasi responsif.
-- Bagian Projects menampilkan tiga proyek unggulan:
-  - **Wedding Invitation Website** — badge *Front-End Project*.
-  - **Company Profile Website** — badge *Front-End Project*.
-  - **Personal Finance Dashboard** — badge *UI/UX Design*.
-- Thumbnail proyek dapat dibuka dalam modal preview gambar.
-- Bagian kontak **Mari Terhubung** menyediakan tautan email `farhangentong6@gmail.com` dan tombol **Salin**. Setelah berhasil menyalin email, tombol menampilkan notifikasi **Disalin!**.
+## Tech Stack
 
-### Halaman profil — `about.html`
+| Kategori | Teknologi |
+| --- | --- |
+| UI | React 19, React DOM 19 |
+| Bahasa | TypeScript 7 |
+| Build dan development server | Vite 8 |
+| Styling | Tailwind CSS v4 melalui `@tailwindcss/vite` |
+| Routing | React Router DOM 7 |
+| Animasi | Framer Motion 15 |
+| Ikon | Lucide React |
+| Plugin Vite | `@vitejs/plugin-react` |
+| Lint | Oxlint |
+| Type definitions | `@types/react`, `@types/react-dom`, `@types/node` |
 
-- Memuat profil akademik, keterampilan, pencapaian, serta pengalaman organisasi dan volunteer.
-- Daftar pencapaian dan pengalaman memiliki kontrol **Lihat Selengkapnya** untuk menampilkan item tambahan.
-- Kartu sertifikasi dan kompetisi menggunakan modal/lightbox hybrid untuk melihat gambar maupun dokumen PDF.
-- Menyediakan pemutar musik latar dan galeri foto pendidikan.
-
-### Showcase proyek — `projects.html`
-
-Menampilkan delapan proyek dalam tiga kategori:
-
-- **Front-End Project:** Wedding Invitation Website, Company Profile Website, dan Kalkulator JavaScript.
-- **Python / BI & Backend RBAC:**
-  - Predictive BI Churn System.
-  - RBAC Sales Intelligence App.
-  - Keduanya memiliki tautan Live Demo di Streamlit dan GitHub Repo.
-- **UI/UX Design (Figma):**
-  - Personal Finance Dashboard.
-  - UI Perpustakaan.
-  - UI/UX Competition Design.
-  - Setiap proyek memiliki satu tombol **Lihat di Figma** dan thumbnail yang membuka modal preview gambar non-fullscreen.
-
-### Fitur global
-
-- Animasi scroll-in dan scroll-out berulang berbasis `IntersectionObserver`.
-- Tombol **Back to Top** yang tersembunyi di posisi paling atas, muncul setelah halaman di-scroll, dan menggunakan transisi fade/slide serta scroll halus.
-- Footer kontak tersedia di seluruh halaman.
-- Preferensi dark mode disimpan menggunakan `localStorage`.
-
-## Teknologi dan Library
-
-- **HTML5** untuk struktur halaman.
-- **Tailwind CSS Play CDN** dan **Custom CSS** (`css/custom.css`) untuk styling.
-- **Vanilla JavaScript** (`js/main.js`) untuk navigasi tema, interaksi, modal, animasi, dan fitur salin email.
-- **Browser Web APIs**, termasuk `localStorage`, `IntersectionObserver`, Clipboard API, dan elemen audio.
-- **GitHub Pages** untuk hosting situs statis.
-- Tidak ada dependensi library JavaScript eksternal lain yang dimuat oleh halaman.
-
-## Struktur Repository
+## Struktur Proyek
 
 ```text
-portofolio/
-├── README.md
+.
+├── public/
+│   └── assets/
+│       ├── audio/                       # Musik latar
+│       ├── cv/                          # CV
+│       ├── foto_projek/                 # Thumbnail proyek
+│       ├── img/                         # Foto profil, pendidikan, dan dokumentasi
+│       ├── sertif_keahlian/             # Sertifikat keahlian dan kompetisi
+│       └── sertif_volunteer&organisasi/ # Sertifikat kegiatan dan organisasi
+├── src/
+│   ├── components/                      # Navbar, footer, kartu, modal, dan komponen UI
+│   ├── context/                         # Music Provider dan React Context
+│   ├── data/                            # Data proyek, profil, skills, dan pengalaman
+│   ├── pages/                           # Home, About, dan Projects
+│   ├── utils/                           # Utilitas pemutar musik
+│   ├── App.tsx                          # Routing dan layout aplikasi
+│   ├── index.css                        # Tailwind CSS dan global styles
+│   └── main.tsx                         # Entry point React
 ├── index.html
-├── about.html
-├── projects.html
-├── googlecc6fd721d8f07d6b.html
-├── css/
-│   └── custom.css
-├── js/
-│   └── main.js
-└── assets/
-    ├── audio/
-    │   ├── .gitkeep
-    │   └── about-music.mp3
-    ├── cv/
-    │   └── CV_Muhamad_Farhan.pdf
-    ├── foto_projek/
-    │   ├── financeprojek.jpg
-    │   ├── perpusui.jpg
-    │   ├── predictive-bi-churn-system.jpg
-    │   ├── project-company-profile.jpg
-    │   ├── project-kalkulator.jpg
-    │   ├── projectwedding.jpg
-    │   ├── rbac-sales-intelligence-app.jpg
-    │   └── uilomba.jpg
-    ├── img/
-    │   ├── .gitkeep
-    │   ├── about-preview.jpg
-    │   ├── edu-1.jpg
-    │   ├── edu-2.jpg
-    │   ├── edu-3.jpg
-    │   ├── Organisasi1.jpg
-    │   ├── Organisasi2.jpg
-    │   ├── profile.jpg
-    │   ├── volunteer1.jpg
-    │   ├── volunteer2.jpg
-    │   └── volunteer3.jpg
-    ├── sertif_keahlian/
-    │   ├── basic_ai.pdf
-    │   ├── dasar_pemogramanweb.pdf
-    │   ├── frontend.pdf
-    │   ├── lombaui.jpg
-    │   ├── sertifikat js.pdf
-    │   └── visual_data.pdf
-    └── sertif_volunteer&organisasi/
-        ├── e-sertifikat pob 2025-44.pdf
-        ├── gatnas_sertif.pdf
-        ├── Jawa Barat_Muhammad Farhan.pdf
-        ├── junkjournal_ttj.png
-        ├── pkmubsi.pdf
-        └── Tebet Ecopark, Jakarta Selatan_M.Farhan.pdf
+├── package.json
+├── package-lock.json
+├── tsconfig.json
+├── tsconfig.app.json
+├── tsconfig.node.json
+├── vite.config.ts
+└── README.md
 ```
 
-`googlecc6fd721d8f07d6b.html` digunakan untuk verifikasi Google Search Console. Gambar proyek berada di `assets/foto_projek/`, sedangkan gambar profil, pendidikan, organisasi, dan volunteer berada di `assets/img/`.
+## Setup dan Menjalankan Secara Lokal
 
-## Menjalankan Secara Lokal
+### Prasyarat
 
-1. Clone repository:
+- Node.js LTS yang kompatibel dengan Vite 8.
+- npm, yang disertakan bersama Node.js. Jika mengelola versi Node.js dengan **fnm**, aktifkan versi Node.js sebelum menjalankan perintah npm.
+- Git.
 
-   ```bash
-   git clone https://github.com/Kentcy/portofolio.git
-   ```
+### Clone dan instal dependensi
 
-2. Buka folder repository di Visual Studio Code.
-3. Pasang ekstensi **Live Server** jika belum tersedia.
-4. Klik kanan `index.html`, lalu pilih **Open with Live Server**.
+```bash
+git clone https://github.com/Kentcy/portfolio-react-ts.git
+cd portfolio-react-ts
+npm install
+```
 
-Tailwind CSS dimuat melalui CDN, jadi koneksi internet diperlukan saat menjalankan situs.
+### Mode development
 
-## Deployment
+```bash
+npm run dev
+```
 
-Situs di-deploy melalui GitHub Pages dari branch `main` di root repository. Nama file dan path aset bersifat *case-sensitive*; kapitalisasi serta ejaan pada referensi harus sama persis dengan nama file.
+Buka alamat yang ditampilkan Vite, biasanya [http://localhost:5173](http://localhost:5173).
+
+### Build dan preview produksi
+
+```bash
+npm run build
+npm run preview
+```
+
+Perintah `build` menjalankan pemeriksaan TypeScript sebelum membuat hasil build produksi. `preview` menyajikan hasil build tersebut secara lokal.
+
+### Lint
+
+```bash
+npm run lint
+```
+
+## Kredit & Kontak
+
+- **Nama:** Muhamad Farhan
+- **Email:** [farhangentong6@gmail.com](mailto:farhangentong6@gmail.com)
+- **GitHub:** [github.com/Kentcy](https://github.com/Kentcy)
+- **Lokasi:** Kabupaten Bogor, Indonesia
+
+© 2026 Muhamad Farhan. All rights reserved.
